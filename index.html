@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Mahek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --ink: #fff6fa;
+      --muted: #c8bdd0;
+      --gold: #ffd166;
+      --rose: #ff758f;
+      --lilac: #c77dff;
+      --mint: #72efdd;
+      --peach: #ff9f7f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 209, 102, 0.24), rgba(255, 117, 143, 0.14) 45%, #050507 85%);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .veil.active { opacity: 1; }
+
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      bottom: -20px;
+      opacity: 0;
+      animation: sparkleRise linear forwards;
+    }
+
+    @keyframes sparkleRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.6) rotate(0deg); }
+      18% { opacity: 0.95; }
+      85% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateY(-110vh) translateX(26px) scale(1.2) rotate(220deg); }
+    }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
+    }
+
+    .gate.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      position: relative;
+      width: 100%;
+      max-width: 364px;
+      padding: 34px 24px;
+      border-radius: 30px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(255, 117, 143, 0.16), rgba(199, 125, 255, 0.08));
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), 0 0 48px rgba(255, 117, 143, 0.14);
+      animation: floatCard 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .gate-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      margin-bottom: 14px;
+    }
+
+    .gate-card h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.65rem;
+      font-style: italic;
+      line-height: 1.04;
+      background: linear-gradient(90deg, #fff, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .gate-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 56px;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage.ready { opacity: 1; transform: translateY(0); }
+    .stage.hidden { display: none; }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      max-width: 334px;
+      aspect-ratio: 3 / 4;
+      background: var(--bg);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .photo-box:active { cursor: grabbing; }
+
+    canvas#dotCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: var(--bg);
+    }
+
+    .photo-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .mini-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.68rem;
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.7rem;
+      color: var(--muted);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .reveal-card {
+      width: 100%;
+      max-width: 396px;
+      padding: 22px 20px;
+      border-radius: 28px;
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.08), rgba(255, 117, 143, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.98rem;
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fff, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .edition-pill {
+      font-size: 0.69rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 117, 143, 0.16);
+      border: 1px solid rgba(255, 117, 143, 0.45);
+      color: #ffdbe4;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-btn.active {
+      color: #050507;
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 209, 102, 0.28);
+    }
+
+    .tab-btn.locked {
+      opacity: 0.52;
+      border-style: dashed;
+    }
+
+    .panel {
+      display: none;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      line-height: 1.74;
+      font-size: 0.89rem;
+    }
+
+    .panel.active {
+      display: block;
+      animation: panelSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .panel p + p { margin-top: 10px; }
+
+    .panel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sign {
+      text-align: right;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 0.98rem;
+    }
+
+    .note-badge {
+      display: inline-block;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mint);
+      margin-bottom: 6px;
+    }
+
+    .seal-box {
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 117, 143, 0.14), rgba(199, 125, 255, 0.12));
+      border: 1px dashed rgba(255, 209, 102, 0.55);
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .seal-box:active { transform: scale(0.98); }
+
+    .seal-box.unlocked {
+      border-style: solid;
+      border-color: var(--mint);
+      text-align: left;
+    }
+
+    /* Name-based game: Spell M-A-H-E-K */
+    .name-hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .slots-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .slot {
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: rgba(5, 5, 7, 0.65);
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .slot.filled {
+      color: #050507;
+      border-style: solid;
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+    }
+
+    .tiles-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .letter-tile {
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .letter-tile.picked {
+      background: rgba(114, 239, 221, 0.22);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .letter-tile.shake {
+      background: rgba(255, 117, 143, 0.35);
+      border-color: var(--rose);
+      transform: translateX(-3px);
+    }
+
+    .acrostic-line {
+      min-height: 50px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(5, 5, 7, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      color: #ffeaf2;
+      line-height: 1.5;
+    }
+
+    .coupon-grid { display: grid; gap: 8px; }
+
+    .coupon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 209, 102, 0.45);
+      font-size: 0.82rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .coupon.claimed {
+      border-style: solid;
+      border-color: var(--mint);
+      background: rgba(114, 239, 221, 0.14);
+      transform: scale(1.01);
+    }
+
+    .cake-wrap { text-align: center; padding: 6px 0; }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .candle {
+      width: 30px;
+      height: 50px;
+      border-radius: 9px 9px 4px 4px;
+      background: linear-gradient(180deg, var(--rose), var(--lilac));
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .candle.charged {
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.85);
+      transform: translateY(-3px);
+    }
+
+    .candle::before {
+      content: "";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle, #fff 15%, var(--gold) 60%, var(--rose));
+      box-shadow: 0 0 14px var(--gold);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .candle.blown::before {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+    }
+
+    .cake-note {
+      font-size: 0.84rem;
+      color: #ffe8f0;
+      min-height: 44px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .controls.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .final-screen {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px 48px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .final-screen.active { display: flex; }
+
+    canvas#fireworkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .final-card {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 392px;
+      padding: 32px 22px;
+      border-radius: 32px;
+      text-align: center;
+      background: linear-gradient(165deg, rgba(255, 117, 143, 0.17), rgba(199, 125, 255, 0.11));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.86), 0 0 54px rgba(255, 117, 143, 0.18);
+      animation: popIn 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.24) forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.86) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cute-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 117, 143, 0.2);
+      border: 1px solid rgba(255, 117, 143, 0.48);
+      color: #ffd6e2;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .final-clock {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .final-card h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 2.52rem;
+      line-height: 1.06;
+      background: linear-gradient(90deg, #fff, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .final-quote-box {
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(5, 5, 7, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #f9edf4;
+      margin-bottom: 14px;
+      animation: panelSlide 0.35s ease;
+    }
+
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stamp-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      color: var(--gold);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .stamp-box.show { display: block; animation: panelSlide 0.35s ease; }
+
+    .btn {
+      position: relative;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: visible;
+      touch-action: manipulation;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn.mini {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.73rem;
+    }
+
+    .btn.popped {
+      background: var(--pop-bg, var(--rose));
+      border-color: #ffffff;
+      color: #050507;
+      transform: scale(1.07);
+    }
+
+    .bubble {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--pop-bg, var(--rose)) 65%, var(--gold));
+      transform: translate(-50%, -50%) scale(0.4);
+      pointer-events: none;
+      animation: bubbleBurst 0.65s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    @keyframes bubbleBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.38); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      z-index: 160;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #050507;
+      font-size: 0.78rem;
+      font-weight: 700;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-tag">Dec 28 · Birthday Edition</div>
+      <h1>For Mahek</h1>
+      <p>Tap to begin.</p>
+      <button class="btn" id="openBtn" data-pop="#ffd166" type="button">Open</button>
+    </div>
+  </div>
+
+  <main class="stage" id="mainStage">
+    <div class="photo-box" id="photoBox">
+      <canvas id="dotCanvas"></canvas>
+      <div class="photo-badges">
+        <span class="mini-pill" id="countdownPill">Dec 28 · Birthday</span>
+        <span class="mini-pill" id="sparkleModePill">Sparkles: On</span>
+      </div>
+      <div class="canvas-hint">Drag dots · Double-tap for heart wave</div>
+    </div>
+
+    <section class="reveal-card" id="revealCard">
+      <div class="header-row">
+        <h2 class="title">Happy Birthday, Mahek</h2>
+        <span class="edition-pill">Turning 18 · Dec 28</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="letter" type="button">Letter</button>
+        <button class="tab-btn" data-tab="notes" type="button">Notes</button>
+        <button class="tab-btn" data-tab="game" type="button">MAHEK</button>
+        <button class="tab-btn locked" data-tab="perks" id="perksTabBtn" type="button">🔒 Perks</button>
+        <button class="tab-btn" data-tab="candles" type="button">Candles</button>
+      </div>
+
+      <div class="panel active" id="panel-letter">
+        <p>
+          Happy Birthday, Mahek! Even though we're not blood-related and only crossed paths six months ago,
+          you've already earned the full sister title.
+        </p>
+        <p>
+          Thank you for truly understanding me, for helping me figure out how to treat people who treat me badly,
+          and for always having my back. May this year bring you calm mornings, real loyalty, and big wins.
+        </p>
+        <div class="panel-footer">
+          <span class="sign">— Manish</span>
+          <button class="btn mini next-step" data-next="notes" data-pop="#ff758f" type="button">Next → Notes</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-notes">
+        <div class="note-badge" id="noteBadge">Brother's Note #1</div>
+        <p id="noteText">
+          You still understand me faster than most people around. Thank you for always showing up.
+        </p>
+        <div class="seal-box" id="sealBox" role="button" tabindex="0">
+          <span id="sealLabel">Tap to unseal a hidden brotherly note 💌</span>
+        </div>
+        <div class="panel-footer">
+          <button class="btn mini" id="nextNoteBtn" data-pop="#ffd166" type="button">Swap Note</button>
+          <button class="btn mini next-step" data-next="game" data-pop="#72efdd" type="button">Next → MAHEK</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-game">
+        <div class="note-badge">Name Game · Spell M-A-H-E-K</div>
+        <div class="name-hud">
+          <span id="nameProgress">0 / 5 letters</span>
+          <span id="nameLockStatus">Perks Locked</span>
+        </div>
+        <div class="slots-row" id="slotsRow">
+          <div class="slot">·</div>
+          <div class="slot">·</div>
+          <div class="slot">·</div>
+          <div class="slot">·</div>
+          <div class="slot">·</div>
+        </div>
+        <div class="tiles-row" id="tilesRow"></div>
+        <div class="acrostic-line" id="acrosticLine">
+          Tap the letters in order to spell <strong>MAHEK</strong> and unlock Perks.
+        </div>
+        <div class="panel-footer">
+          <button class="btn mini" id="hintNameBtn" data-pop="#ffd166" type="button">Hint</button>
+          <button class="btn mini" id="resetNameBtn" data-pop="#ff9f7f" type="button">Reset</button>
+          <button class="btn mini next-step" id="gameNextBtn" data-next="perks" data-pop="#c77dff" type="button">🔒 Perks</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-perks">
+        <div class="note-badge">Unlocked via MAHEK Game ✨</div>
+        <div class="coupon-grid">
+          <div class="coupon">
+            <span>1x Tea & Catch-Up Session</span>
+            <button class="btn mini claim-btn" data-pop="#72efdd" type="button">Claim</button>
+          </div>
+          <div class="coupon">
+            <span>1x Boundary Checkup (Zero Guilt)</span>
+            <button class="btn mini claim-btn" data-pop="#c77dff" type="button">Claim</button>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <span class="sign">— VIP Pass</span>
+          <button class="btn mini next-step" data-next="candles" data-pop="#ffd166" type="button">Next → Candles</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-candles">
+        <div class="cake-wrap">
+          <p style="font-size:0.83rem; color:var(--muted);">
+            Hold a candle briefly to charge it, then tap to blow it out.
+          </p>
+          <div class="candles-row">
+            <button class="candle" aria-label="Candle 1" type="button"></button>
+            <button class="candle" aria-label="Candle 2" type="button"></button>
+            <button class="candle" aria-label="Candle 3" type="button"></button>
+            <button class="candle" aria-label="Candle 4" type="button"></button>
+          </div>
+          <div class="cake-note" id="cakeNote">
+            Four little flames for your birthday—blow them all out when you're ready.
+          </div>
+          <div class="panel-footer" style="justify-content:center;">
+            <button class="btn mini" id="relightBtn" data-pop="#ffd166" type="button">Relight</button>
+            <button class="btn mini" id="finishBtn" data-pop="#ff758f" type="button">Next → Finale</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="waveBtn" data-pop="#72efdd" type="button">Heart Wave</button>
+        <button class="btn" id="soundBtn" data-pop="#c77dff" type="button">Song: On</button>
+        <button class="btn" id="replayBtn" data-pop="#ff758f" type="button">Replay</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="final-screen" id="finalScreen" aria-label="Final birthday wish">
+    <canvas id="fireworkCanvas"></canvas>
+    <div class="final-card">
+      <div class="cute-badge">✨ Forever In Your Corner ✨</div>
+      <div class="final-clock" id="finalClock">Checking Dec 28...</div>
+      <h1>Once Again, Happy Birthday Mahek!</h1>
+
+      <div class="mood-row">
+        <button class="btn mini mood-btn" data-mood="warm" data-pop="#ffd166" type="button">Warm</button>
+        <button class="btn mini mood-btn" data-mood="tease" data-pop="#ff758f" type="button">Teasing</button>
+        <button class="btn mini mood-btn" data-mood="promise" data-pop="#72efdd" type="button">Promise</button>
+      </div>
+
+      <div class="final-quote-box" id="finalQuote">
+        Keep shining, keep your peace, and enjoy every moment of your 18th birthday.
+      </div>
+
+      <div class="stamp-box" id="stampBox">
+        ✦ Sealed with brotherly approval · MMK ✦
+      </div>
+
+      <div class="controls two-col">
+        <button class="btn" id="burstBtn" data-pop="#ffd166" type="button">Fireworks</button>
+        <button class="btn" id="stampBtn" data-pop="#72efdd" type="button">Stamp Note</button>
+        <button class="btn" id="backToCardBtn" data-pop="#c77dff" type="button">Back to Card</button>
+        <button class="btn" id="finalReplayBtn" data-pop="#ff758f" type="button">Replay Dots</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <audio id="wishSong" src="song.mp3" preload="auto" playsinline loop></audio>
+
+  <script>
+    const PHOTO_FILENAME = "WhatsApp Image 2026-12-27 at 19.18.06.jpeg";
+    const BIRTHDAY_MONTH = 12;
+    const BIRTHDAY_DAY = 28;
+    const TARGET_NAME = ["M", "A", "H", "E", "K"];
+
+    const acrosticNotes = {
+      M: "M — Main-character energy, even before morning coffee.",
+      A: "A — Always sharper than whoever is acting fake in front of you.",
+      H: "H — Honest advice when boundaries actually matter.",
+      E: "E — Effortless loyalty that turned six months into family.",
+      K: "K — Kind heart, zero apologies for protecting your peace."
+    };
+
+    const dotCanvas = document.getElementById("dotCanvas");
+    const ctx = dotCanvas.getContext("2d");
+    const fwCanvas = document.getElementById("fireworkCanvas");
+    const fwCtx = fwCanvas.getContext("2d");
+
+    const veil = document.getElementById("veil");
+    const photoBox = document.getElementById("photoBox");
+    const revealCard = document.getElementById("revealCard");
+    const mainStage = document.getElementById("mainStage");
+    const finalScreen = document.getElementById("finalScreen");
+    const sparkleLayer = document.getElementById("sparkleLayer");
+    const gate = document.getElementById("gate");
+    const wishSong = document.getElementById("wishSong");
+    const toast = document.getElementById("toast");
+    const perksTabBtn = document.getElementById("perksTabBtn");
+    const gameNextBtn = document.getElementById("gameNextBtn");
+
+    const brotherNotes = [
+      { badge: "Brother's Note #1", text: "You still understand me faster than most people around. Thank you for always showing up." },
+      { badge: "Brother's Note #2", text: "Thanks for teaching me how to treat people who treat me badly: calm boundaries, zero drama, and peace first." },
+      { badge: "Brother's Note #3", text: "Turning 18 suits you—keep your standards high and your circle real." }
+    ];
+
+    const finalMoods = {
+      warm: "Keep shining, keep your peace, and enjoy every moment of your 18th birthday.",
+      tease: "Reminder: you get cake today, which doesn't excuse your dramatic pauses—only delays my next roast.",
+      promise: "Whenever someone acts fake in front of you, you've still got a brother who sees right through it and has your back."
+    };
+
+    const tabTones = {
+      letter:  { mul: [1.0, 1.0, 1.0], contrast: 1.0 },
+      notes:   { mul: [1.18, 0.98, 0.66], contrast: 1.08 },
+      game:    { mul: [1.16, 0.84, 1.04], contrast: 1.16 },
+      perks:   { mul: [0.92, 1.14, 1.08], contrast: 1.12 },
+      candles: { mul: [1.22, 0.96, 0.72], contrast: 1.14 }
+    };
+
+    const glyphs = ["✦", "♥", "✧", "❀", "♡"];
+
+    let noteIdx = 0;
+    let currentTone = tabTones.letter;
+    let perksUnlocked = false;
+    let typedLetters = [];
+    let dots = [];
+    let sparks = [];
+    let rafId = null;
+    let fwRafId = null;
+    let revealTimer = null;
+    let sparkleInterval = null;
+    let startTime = 0;
+    let hasOpened = false;
+    let audioEnabled = true;
+    let sparklesEnabled = true;
+    let pointer = { x: -9999, y: -9999 };
+    let audioCtx = null;
+
+    function updateCountdownPill() {
+      const now = new Date();
+      const thisYearBday = new Date(now.getFullYear(), BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0);
+      const endOfBday = new Date(now.getFullYear(), BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 23, 59, 59);
+      let target = thisYearBday;
+      if (now > endOfBday) {
+        target = new Date(now.getFullYear() + 1, BIRTHDAY_MONTH - 1, BIRTHDAY_DAY, 0, 0, 0);
+      }
+
+      const pill = document.getElementById("countdownPill");
+      const clock = document.getElementById("finalClock");
+
+      if (now >= thisYearBday && now <= endOfBday) {
+        pill.textContent = "It's Dec 28! 🎉";
+        clock.textContent = "Midnight arrived · Happy 18th, Mahek!";
+      } else {
+        const diff = Math.max(0, target - now);
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        const days = Math.floor(diff / 86400000);
+        pill.textContent = days === 0 ? `Dec 28 in ${h}:${m}:${s}` : "Tomorrow · Dec 28";
+        clock.textContent = `Countdown to Dec 28: ${h}h ${m}m ${s}s`;
+      }
+    }
+    updateCountdownPill();
+    setInterval(updateCountdownPill, 1000);
+
+    function transitionWithVeil(fn) {
+      veil.classList.add("active");
+      setTimeout(() => {
+        fn();
+        setTimeout(() => veil.classList.remove("active"), 180);
+      }, 220);
+    }
+
+    function playSoftTone(freq = 660, duration = 0.14) {
+      if (!audioEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.02);
+      } catch (_err) {}
+    }
+
+    function spawnSparkles(count = 1, burst = false) {
+      if (!sparklesEnabled && !burst) return;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = `${Math.random() * 94 + 3}%`;
+        el.style.fontSize = `${0.8 + Math.random() * 0.55}rem`;
+        el.style.color = Math.random() > 0.5 ? "#ffd166" : "#ff758f";
+        const dur = burst ? 2.2 + Math.random() * 1.4 : 3.8 + Math.random() * 2.2;
+        el.style.animationDuration = `${dur}s`;
+        sparkleLayer.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 200);
+      }
+    }
+
+    function startSparkles() {
+      clearInterval(sparkleInterval);
+      spawnSparkles(7, true);
+      sparkleInterval = setInterval(() => spawnSparkles(1, false), 650);
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1650);
+    }
+
+    function triggerBubblePop(btn) {
+      const color = btn.dataset.pop || "#ff758f";
+      btn.style.setProperty("--pop-bg", color);
+      btn.classList.remove("popped");
+      void btn.offsetWidth;
+      btn.classList.add("popped");
+
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement("span");
+        b.className = "bubble";
+        b.style.setProperty("--pop-bg", color);
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+        const dist = 36 + Math.random() * 28;
+        b.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        b.style.setProperty("--dy", `${Math.sin(angle) * dist - 14}px`);
+        btn.appendChild(b);
+        setTimeout(() => b.remove(), 700);
+      }
+
+      setTimeout(() => btn.classList.remove("popped"), 420);
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn && !btn.classList.contains("candle") && !btn.classList.contains("letter-tile")) {
+        triggerBubblePop(btn);
+      }
+    });
+
+    function triggerHeartWave() {
+      const cx = dotCanvas.clientWidth / 2;
+      const cy = dotCanvas.clientHeight * 0.45;
+      dots.forEach((d) => {
+        const t = Math.atan2(d.ty - cy, d.tx - cx);
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        d.vx += hx * 0.35;
+        d.vy += hy * 0.35;
+      });
+      spawnSparkles(8, true);
+      playSoftTone(784, 0.16);
+      showToast("Heart wave sent");
+    }
+
+    function syncPerksLockUI() {
+      perksTabBtn.classList.toggle("locked", !perksUnlocked);
+      perksTabBtn.textContent = perksUnlocked ? "Perks ✨" : "🔒 Perks";
+      gameNextBtn.textContent = perksUnlocked ? "Next → Perks" : "🔒 Perks";
+    }
+
+    function switchTab(key) {
+      if (key === "perks" && !perksUnlocked) {
+        showToast("Spell MAHEK first to unlock Perks");
+        key = "game";
+      }
+      document.querySelectorAll(".tab-btn").forEach((t) => t.classList.toggle("active", t.dataset.tab === key));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById(`panel-${key}`).classList.add("active");
+      currentTone = tabTones[key] || tabTones.letter;
+      spawnSparkles(3, true);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll(".next-step").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.next));
+    });
+
+    document.getElementById("nextNoteBtn").addEventListener("click", () => {
+      noteIdx = (noteIdx + 1) % brotherNotes.length;
+      document.getElementById("noteBadge").textContent = brotherNotes[noteIdx].badge;
+      document.getElementById("noteText").textContent = brotherNotes[noteIdx].text;
+    });
+
+    const sealBox = document.getElementById("sealBox");
+    sealBox.addEventListener("click", () => {
+      sealBox.classList.add("unlocked");
+      document.getElementById("sealLabel").textContent =
+        "Secret note: Even on your most dramatic days, you're still my favorite plot twist. Stay blessed, Mahek.";
+      playSoftTone(880, 0.18);
+      showToast("Secret note unlocked");
+    });
+
+    // Name-based game: Spell M-A-H-E-K
+    const tilesRow = document.getElementById("tilesRow");
+    const slots = Array.from(document.querySelectorAll("#slotsRow .slot"));
+    const nameProgressEl = document.getElementById("nameProgress");
+    const nameLockStatusEl = document.getElementById("nameLockStatus");
+    const acrosticLineEl = document.getElementById("acrosticLine");
+
+    function shuffledLetters() {
+      const pool = [...TARGET_NAME];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool;
+    }
+
+    function renderNameGame() {
+      typedLetters = [];
+      slots.forEach((slot) => {
+        slot.textContent = "·";
+        slot.classList.remove("filled");
+      });
+      nameProgressEl.textContent = `0 / ${TARGET_NAME.length} letters`;
+      nameLockStatusEl.textContent = perksUnlocked ? "Perks Unlocked" : "Perks Locked";
+      acrosticLineEl.innerHTML = "Tap the letters in order to spell <strong>MAHEK</strong> and unlock Perks.";
+
+      tilesRow.innerHTML = "";
+      shuffledLetters().forEach((letter) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "letter-tile";
+        tile.dataset.pop = "#ffd166";
+        tile.textContent = letter;
+        tile.addEventListener("click", () => handleLetterPick(tile, letter));
+        tilesRow.appendChild(tile);
+      });
+    }
+
+    function handleLetterPick(tile, letter) {
+      if (tile.classList.contains("picked")) return;
+      const expected = TARGET_NAME[typedLetters.length];
+      if (letter === expected) {
+        triggerBubblePop(tile);
+        tile.classList.add("picked");
+        typedLetters.push(letter);
+        const idx = typedLetters.length - 1;
+        slots[idx].textContent = letter;
+        slots[idx].classList.add("filled");
+        nameProgressEl.textContent = `${typedLetters.length} / ${TARGET_NAME.length} letters`;
+        acrosticLineEl.textContent = acrosticNotes[letter];
+        playSoftTone(520 + idx * 75, 0.14);
+        spawnSparkles(3, true);
+
+        if (typedLetters.length === TARGET_NAME.length) {
+          perksUnlocked = true;
+          syncPerksLockUI();
+          nameLockStatusEl.textContent = "Perks Unlocked!";
+          acrosticLineEl.textContent = "MAHEK complete! Perks are unlocked—tap Perks or Next → Perks.";
+          triggerHeartWave();
+          showToast("MAHEK unlocked!");
+        }
+      } else {
+        tile.classList.add("shake");
+        playSoftTone(240, 0.12);
+        showToast(`Next letter is ${expected}`);
+        setTimeout(() => tile.classList.remove("shake"), 260);
+      }
+    }
+
+    document.getElementById("hintNameBtn").addEventListener("click", () => {
+      const nextLetter = TARGET_NAME[typedLetters.length] || "K";
+      showToast(`Hint: tap ${nextLetter}`);
+    });
+    document.getElementById("resetNameBtn").addEventListener("click", renderNameGame);
+    renderNameGame();
+
+    document.querySelectorAll(".claim-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.closest(".coupon").classList.add("claimed");
+        btn.textContent = "Claimed";
+        playSoftTone(740, 0.14);
+        showToast("Perk claimed");
+      });
+    });
+
+    const candles = document.querySelectorAll(".candle");
+    const cakeNote = document.getElementById("cakeNote");
+    candles.forEach((candle, idx) => {
+      let chargeTimer = null;
+      candle.addEventListener("pointerdown", () => {
+        chargeTimer = setTimeout(() => {
+          candle.classList.add("charged");
+          playSoftTone(520 + idx * 80, 0.12);
+        }, 240);
+      });
+      const release = () => {
+        clearTimeout(chargeTimer);
+        candle.classList.remove("charged");
+      };
+      candle.addEventListener("pointerup", release);
+      candle.addEventListener("pointerleave", release);
+
+      candle.addEventListener("click", () => {
+        candle.classList.toggle("blown");
+        playSoftTone(440 + idx * 90, 0.15);
+        const blownCount = document.querySelectorAll(".candle.blown").length;
+        if (blownCount === candles.length) {
+          cakeNote.textContent = "All four wishes sent! Tap Next → Finale for your closing wish.";
+          triggerHeartWave();
+          showToast("Wish made");
+        } else {
+          cakeNote.textContent = `${blownCount} of ${candles.length} candles blown out—keep going.`;
+        }
+      });
+    });
+
+    document.getElementById("relightBtn").addEventListener("click", () => {
+      candles.forEach((c) => c.classList.remove("blown", "charged"));
+      cakeNote.textContent = "Four little flames for your birthday—blow them all out when you're ready.";
+      showToast("Candles relit");
+    });
+
+    function resizeFireworks() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fwCanvas.width = window.innerWidth * dpr;
+      fwCanvas.height = window.innerHeight * dpr;
+      fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeFireworks);
+    resizeFireworks();
+
+    function launchFirework(x = window.innerWidth * (0.2 + Math.random() * 0.6), y = window.innerHeight * (0.2 + Math.random() * 0.35)) {
+      const palette = ["#ffd166", "#ff758f", "#72efdd", "#c77dff", "#ffffff"];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.15;
+        const speed = 1.6 + Math.random() * 3.8;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+      playSoftTone(620 + Math.random() * 300, 0.12);
+    }
+
+    function animateFireworks() {
+      fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      sparks.forEach((s) => {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.045;
+        s.alpha *= 0.965;
+        fwCtx.globalAlpha = Math.max(0, s.alpha);
+        fwCtx.fillStyle = s.color;
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, 2.4, 0, Math.PI * 2);
+        fwCtx.fill();
+      });
+      fwCtx.globalAlpha = 1;
+      sparks = sparks.filter((s) => s.alpha > 0.03);
+      fwRafId = requestAnimationFrame(animateFireworks);
+    }
+
+    fwCanvas.addEventListener("pointerdown", (e) => launchFirework(e.clientX, e.clientY));
+
+    function openFinalScreen() {
+      transitionWithVeil(() => {
+        mainStage.classList.add("hidden");
+        mainStage.classList.remove("ready");
+        finalScreen.classList.add("active");
+        resizeFireworks();
+        cancelAnimationFrame(fwRafId);
+        animateFireworks();
+        launchFirework();
+        setTimeout(() => launchFirework(), 320);
+        spawnSparkles(14, true);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    }
+
+    function openMainStage() {
+      cancelAnimationFrame(fwRafId);
+      finalScreen.classList.remove("active");
+      mainStage.classList.remove("hidden");
+      requestAnimationFrame(() => mainStage.classList.add("ready"));
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll(".mood-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const quote = document.getElementById("finalQuote");
+        quote.style.animation = "none";
+        void quote.offsetWidth;
+        quote.textContent = finalMoods[btn.dataset.mood] || finalMoods.warm;
+        quote.style.animation = "panelSlide 0.35s ease";
+        launchFirework();
+      });
+    });
+
+    document.getElementById("burstBtn").addEventListener("click", () => {
+      launchFirework();
+      setTimeout(() => launchFirework(), 220);
+      spawnSparkles(8, true);
+      showToast("Fireworks launched");
+    });
+
+    document.getElementById("stampBtn").addEventListener("click", () => {
+      document.getElementById("stampBox").classList.add("show");
+      playSoftTone(920, 0.18);
+      showToast("Brotherly stamp added");
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", openFinalScreen);
+    document.getElementById("backToCardBtn").addEventListener("click", () => transitionWithVeil(openMainStage));
+
+    function loadSourceImage() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = encodeURI(PHOTO_FILENAME);
+      });
+    }
+
+    async function buildBWdots() {
+      const rect = photoBox.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = Math.max(1, Math.round(rect.width));
+      const H = Math.max(1, Math.round(rect.height));
+
+      dotCanvas.width = W * dpr;
+      dotCanvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#050507";
+      ctx.fillRect(0, 0, W, H);
+
+      const img = await loadSourceImage();
+      dots = [];
+      if (!img || !img.naturalWidth) return;
+
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const octx = off.getContext("2d");
+
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const boxRatio = W / H;
+      let drawW, drawH, offsetX, offsetY;
+      if (imgRatio > boxRatio) {
+        drawW = W;
+        drawH = W / imgRatio;
+        offsetX = 0;
+        offsetY = (H - drawH) / 2;
+      } else {
+        drawH = H;
+        drawW = H * imgRatio;
+        offsetX = (W - drawW) / 2;
+        offsetY = 0;
+      }
+
+      octx.fillStyle = "#050507";
+      octx.fillRect(0, 0, W, H);
+      octx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+      try {
+        const pixels = octx.getImageData(0, 0, W, H).data;
+        const gap = 4;
+        for (let y = 0; y < H; y += gap) {
+          for (let x = 0; x < W; x += gap) {
+            const i = (y * W + x) * 4;
+            const lum = Math.round(pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114);
+            if (lum > 18) {
+              const angle = Math.random() * Math.PI * 2;
+              const spread = Math.max(W, H) * (0.5 + Math.random() * 0.6);
+              dots.push({
+                x: x + Math.cos(angle) * spread,
+                y: y + Math.sin(angle) * spread,
+                tx: x,
+                ty: y,
+                vx: 0,
+                vy: 0,
+                gray: lum,
+                r: 0.9 + (lum / 255) * 1.45,
+                ease: 0.048 + Math.random() * 0.04,
+                delay: Math.random() * 450,
+                phase: Math.random() * Math.PI * 2
+              });
+            }
+          }
+        }
+      } catch (_err) {}
+    }
+
+    function animateDots(now) {
+      const elapsed = now - startTime;
+      const W = dotCanvas.clientWidth;
+      const H = dotCanvas.clientHeight;
+
+      ctx.fillStyle = "#050507";
+      ctx.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        if (elapsed >= d.delay) {
+          const dx = d.x - pointer.x;
+          const dy = d.y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          const radius = 54;
+          if (distSq < radius * radius && distSq > 0.01) {
+            const dist = Math.sqrt(distSq);
+            const force = (radius - dist) / radius;
+            d.vx += (dx / dist) * force * 3.6;
+            d.vy += (dy / dist) * force * 3.6;
+          }
+
+          d.vx *= 0.84;
+          d.vy *= 0.84;
+          d.x += (d.tx - d.x) * d.ease + d.vx;
+          d.y += (d.ty - d.y) * d.ease + d.vy;
+        }
+
+        const shimmer = d.gray > 175 ? (Math.sin(now * 0.004 + d.phase) + 1) * 0.14 : 0;
+        const c = Math.min(255, Math.max(0, (d.gray - 128) * currentTone.contrast + 128 + shimmer * 35));
+        const r = Math.min(255, Math.round(c * currentTone.mul[0]));
+        const g = Math.min(255, Math.round(c * currentTone.mul[1]));
+        const b = Math.min(255, Math.round(c * currentTone.mul[2]));
+
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r + shimmer * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(animateDots);
+    }
+
+    function updatePointer(e) {
+      const rect = photoBox.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    }
+
+    let lastTap = 0;
+    photoBox.addEventListener("pointerdown", (e) => {
+      const now = Date.now();
+      if (now - lastTap < 320) triggerHeartWave();
+      lastTap = now;
+      updatePointer(e);
+      dots.forEach((d) => {
+        const dx = d.x - pointer.x;
+        const dy = d.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 75 && dist > 0.1) {
+          d.vx += (dx / dist) * 7.2;
+          d.vy += (dy / dist) * 7.2;
+        }
+      });
+    });
+    photoBox.addEventListener("pointermove", updatePointer);
+    photoBox.addEventListener("pointerup", () => { pointer.x = -9999; pointer.y = -9999; });
+    photoBox.addEventListener("pointerleave", () => { pointer.x = -9999; pointer.y = -9999; });
+
+    document.getElementById("sparkleModePill").addEventListener("click", (e) => {
+      sparklesEnabled = !sparklesEnabled;
+      e.currentTarget.textContent = sparklesEnabled ? "Sparkles: On" : "Sparkles: Off";
+      if (sparklesEnabled) startSparkles();
+    });
+
+    
+    function playWishSong() {
+      if (!audioEnabled) return;
+      wishSong.muted = false;
+      if (wishSong.paused) {
+        wishSong.play().catch(() => {});
+      }
+    }
+
+    
+    async function runReveal() {
+      openMainStage();
+      syncPerksLockUI();
+      renderNameGame();
+      switchTab("letter");
+      cancelAnimationFrame(rafId);
+      clearTimeout(revealTimer);
+      revealCard.classList.remove("show");
+
+      await buildBWdots();
+      startTime = performance.now();
+      rafId = requestAnimationFrame(animateDots);
+      if (hasOpened) playWishSong(); // <-- starts right as the photo dots appear
+
+      revealTimer = setTimeout(() => {
+        revealCard.classList.add("show");
+        startSparkles();
+      }, dots.length > 0 ? 2200 : 300);
+    }
+   
+    document.getElementById("openBtn").addEventListener("click", () => {
+      hasOpened = true;
+      audioEnabled = true;
+      document.getElementById("soundBtn").textContent = "Song: On";
+      wishSong.muted = false;
+      wishSong.currentTime = 0;
+      wishSong.play().catch(() => {});
+
+      veil.classList.add("active");
+      gate.classList.add("hidden");
+      setTimeout(() => {
+        veil.classList.remove("active");
+        runReveal();
+      }, 340);
+    });
+
+    document.getElementById("waveBtn").addEventListener("click", triggerHeartWave);
+
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      audioEnabled = !audioEnabled;
+      if (!audioEnabled) {
+        wishSong.pause();
+        e.currentTarget.textContent = "Song: Off";
+      } else {
+        e.currentTarget.textContent = "Song: On";
+        playWishSong();
+      }
+    });
+
+    function restartFromZero() {
+      wishSong.pause();
+      wishSong.currentTime = 0;
+      transitionWithVeil(runReveal);
+    }
+
+    document.getElementById("replayBtn").addEventListener("click", restartFromZero);
+    document.getElementById("finalReplayBtn").addEventListener("click", restartFromZero);
+  </script>
+</body>
+</html>
